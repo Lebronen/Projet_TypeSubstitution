@@ -1,0 +1,4 @@
+(executable
+ (public_name projet_pfa_24_25)
+ (name main)
+ (libraries typeInference))

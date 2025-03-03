@@ -1,0 +1,6 @@
+type t = Type.t Map.Make(Identifier).t
+
+val apply : t -> Type.t -> Type.t
+
+(* compose s2 s1 : first s1, then s2 *)
+val compose : t -> t -> t
