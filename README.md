@@ -79,7 +79,7 @@ Do it asap.
 
 The final implementation must be in your fork by the
 
-__ 30th of April 2024, 23h59 __
+__ 30th of April 2025, 23h59 __
 
 Any code pushed to your fork after that time will be ignored.
 
