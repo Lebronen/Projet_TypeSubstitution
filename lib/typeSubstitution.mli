@@ -1,3 +1,5 @@
+module SubstitutionMap : Map.S with type key = Identifier.t
+
 type t = Type.t Map.Make(Identifier).t
 
 val apply : t -> Type.t -> Type.t

@@ -1,4 +1,4 @@
-type t (* = ... -> Students, this is your job ! *)
+type t 
 [@@deriving eq, ord, show]
 
 val fresh : unit -> t
