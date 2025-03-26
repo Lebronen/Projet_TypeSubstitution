@@ -1,0 +1,25 @@
+# dune build
+# OCAMLPARAM: unset
+# Shared cache: enabled-except-user-rules
+# Shared cache location: /home/lebronen/.cache/dune/db
+# Workspace root: /home/lebronen/student-project-pfa-2425
+# Auto-detected concurrency: 4
+# Dune context:
+#  { name = "default"
+#  ; kind = "default"
+#  ; profile = Dev
+#  ; merlin = true
+#  ; fdo_target_exe = None
+#  ; build_dir = In_build_dir "default"
+#  ; instrument_with = []
+#  }
+$ /home/lebronen/.opam/ocaml-5/bin/ocamlc.opt -config > /tmp/dune_cf831e_output
+$ (cd _build/.sandbox/b1f2f20a46ad2e512d5be8069d15e18a/default && .ppx/efeacb29c06c9969fcd07699c006c93a/ppx.exe --cookie 'library-name="typeInference"' -o lib/unification.pp.ml --impl lib/unification.ml -corrected-suffix .ppx-corrected -diff-cmd - -dump-ast)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamldep.opt -modules -impl lib/unification.pp.ml) > _build/default/lib/.typeInference.objs/typeInference__Unification.impl.d
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlc.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -bin-annot -bin-annot-occurrences -I lib/.typeInference.objs/byte -I /home/lebronen/.opam/ocaml-5/lib/ppx_deriving/runtime -intf-suffix .ml -no-alias-deps -opaque -open TypeInference -o lib/.typeInference.objs/byte/typeInference__Unification.cmo -c -impl lib/unification.pp.ml)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlc.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -a -o lib/typeInference.cma lib/.typeInference.objs/byte/typeInference.cmo lib/.typeInference.objs/byte/typeInference__Identifier.cmo lib/.typeInference.objs/byte/typeInference__Type.cmo lib/.typeInference.objs/byte/typeInference__TypeSubstitution.cmo lib/.typeInference.objs/byte/typeInference__Unification.cmo lib/.typeInference.objs/byte/typeInference__Term.cmo lib/.typeInference.objs/byte/typeInference__Inference.cmo)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlopt.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -I lib/.typeInference.objs/byte -I lib/.typeInference.objs/native -I /home/lebronen/.opam/ocaml-5/lib/ppx_deriving/runtime -intf-suffix .ml -no-alias-deps -opaque -open TypeInference -o lib/.typeInference.objs/native/typeInference__Unification.cmx -c -impl lib/unification.pp.ml)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlopt.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -a -o lib/typeInference.cmxa lib/.typeInference.objs/native/typeInference.cmx lib/.typeInference.objs/native/typeInference__Identifier.cmx lib/.typeInference.objs/native/typeInference__Type.cmx lib/.typeInference.objs/native/typeInference__TypeSubstitution.cmx lib/.typeInference.objs/native/typeInference__Unification.cmx lib/.typeInference.objs/native/typeInference__Term.cmx lib/.typeInference.objs/native/typeInference__Inference.cmx)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlopt.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -shared -linkall -I lib -o lib/typeInference.cmxs lib/typeInference.cmxa)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlopt.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -o bin/main.exe /home/lebronen/.opam/ocaml-5/lib/ppx_deriving/runtime/ppx_deriving_runtime.cmxa lib/typeInference.cmxa bin/.main.eobjs/native/dune__exe__Main.cmx)
+$ (cd _build/default && /home/lebronen/.opam/ocaml-5/bin/ocamlopt.opt -w @1..3@5..28@31..39@43@46..47@49..57@61..62@67@69-40 -strict-sequence -strict-formats -short-paths -keep-locs -g -o test/test_projet_pfa_24_25.exe /home/lebronen/.opam/ocaml-5/lib/ppx_deriving/runtime/ppx_deriving_runtime.cmxa lib/typeInference.cmxa /home/lebronen/.opam/ocaml-5/lib/astring/astring.cmxa /home/lebronen/.opam/ocaml-5/lib/cmdliner/cmdliner.cmxa /home/lebronen/.opam/ocaml-5/lib/uutf/uutf.cmxa /home/lebronen/.opam/ocaml-5/lib/alcotest/stdlib_ext/alcotest_stdlib_ext.cmxa /home/lebronen/.opam/ocaml-5/lib/fmt/fmt.cmxa /home/lebronen/.opam/ocaml-5/lib/fmt/cli/fmt_cli.cmxa /home/lebronen/.opam/ocaml-5/lib/re/re.cmxa /home/lebronen/.opam/ocaml-5/lib/stdlib-shims/stdlib_shims.cmxa /home/lebronen/.opam/ocaml-5/lib/alcotest/engine/alcotest_engine.cmxa /home/lebronen/.opam/ocaml-5/lib/ocaml/unix/unix.cmxa /home/lebronen/.opam/ocaml-5/lib/fmt/tty/fmt_tty.cmxa /home/lebronen/.opam/ocaml-5/lib/alcotest/alcotest.cmxa -I /home/lebronen/.opam/ocaml-5/lib/alcotest test/.test_projet_pfa_24_25.eobjs/native/dune__exe__Test_projet_pfa_24_25.cmx)

@@ -1,0 +1,7 @@
+(lang dune 3.17)
+(name projet_pfa_24_25)
+(sections (lib .) (bin ../../bin) (doc ../../doc/projet_pfa_24_25))
+(files
+ (lib (META dune-package opam))
+ (bin (projet_pfa_24_25))
+ (doc (README.md)))

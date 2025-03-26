@@ -1,0 +1,11 @@
+lib: [
+  "_build/install/default/lib/projet_pfa_24_25/META"
+  "_build/install/default/lib/projet_pfa_24_25/dune-package"
+  "_build/install/default/lib/projet_pfa_24_25/opam"
+]
+bin: [
+  "_build/install/default/bin/projet_pfa_24_25"
+]
+doc: [
+  "_build/install/default/doc/projet_pfa_24_25/README.md"
+]

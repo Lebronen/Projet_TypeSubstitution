@@ -7,4 +7,4 @@
    to start designing your implementation.
 
 *)
-val unify : Type.t -> Type.t -> unit  (*TypeSubstitution.t option*)
+val unify : Type.t -> Type.t -> TypeSubstitution.t option

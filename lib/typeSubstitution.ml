@@ -14,4 +14,18 @@ let rec apply tm ty =
   |_ -> ty
   
 
-let compose ty _ = ty
+let compose tm1 tm2 = SubstitutionMap.merge (fun _ ty2 ty1 ->
+    match ty2, ty1 with
+      |Some _, Some _ -> ty1
+      |Some ty, None | None, Some ty -> Some (ty)
+      |None, None -> None
+      ) tm2 tm1
+      |> SubstitutionMap.map (fun ty -> apply tm2 ty)
+
+let empty = SubstitutionMap.empty
+
+let singleton var_ty ty = SubstitutionMap.singleton var_ty ty
+
+let of_seq s = SubstitutionMap.of_seq (List.to_seq s)
+
+let find id env = SubstitutionMap.find_opt id env

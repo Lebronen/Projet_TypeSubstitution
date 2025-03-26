@@ -1,1 +1,65 @@
-let typeof _ = Some Type.Int
+
+
+let comp_apply ty1_env ty2_env ty1 ty2 = 
+  let env = TypeSubstitution.compose ty1_env ty2_env in
+  let ty1 = TypeSubstitution.apply env ty1 in
+  let ty2 = TypeSubstitution.apply env ty2 in
+  env, ty1, ty2
+
+
+
+let rec infer env = function
+|Term.IntConst _ -> Some (Type.Int), env
+|Term.Var id -> infer_var env id
+|Term.Binop (t1,_,t2) -> infer_binop env t1 t2
+|Term.Pair (t1, t2) -> infer_pair env t1 t2
+|Term.Proj (proj, t) -> infer_proj env proj t
+|Term.Fun (id, body) -> infer_fun env id body
+|Term.App (t1, t2) -> infer_app env t1 t2
+
+
+and infer_var env id = (
+  match (TypeSubstitution.find id env) with
+  | Some ty -> Some ty
+  |None -> Some (Type.Var id)
+), env
+
+
+and infer_binop env t1 t2 = 
+  match infer env t1, infer env t2 with
+  | (Some ty1, ty1_env), (Some ty2, ty2_env) -> (
+    let env', ty1, ty2 = comp_apply ty1_env ty2_env ty1 ty2 in
+    match Unification.unify ty1 Type.Int, Unification.unify ty2 Type.Int with
+    |Some ty1_env, Some ty2_env ->
+      let binop_env = TypeSubstitution.compose ty1_env ty2_env in
+      Some Type.Int, TypeSubstitution.compose env' binop_env
+      | _ -> None, env
+    )
+  | _ -> None, env
+      
+
+and infer_pair env t1 t2 = 
+  match infer env t1, infer env t2 with
+  | (Some ty1, ty1_env), (Some ty2, ty2_env) -> 
+    let env', ty1, ty2 = comp_apply ty1_env ty2_env ty1 ty2 in
+    Some (Type.Product (ty1, ty2)), env'
+  | _ -> None, env
+
+and infer_proj env proj t =
+  match proj, infer env t with
+  | First, (Some (Type.Product (ty,_)), ty_env)
+  | Second, (Some (Type.Product (_, ty)), ty_env) ->
+    let ty = TypeSubstitution.apply ty_env ty in
+    Some ty, ty_env
+  | _ -> None, env
+  
+and infer_fun env id body =
+  match infer env body with
+  |Some body_ty, env' -> (
+    let id_ty = TypeSubstitution.apply env' (Type.Var id) in
+    Some (Type.Arrow (id_ty, body_ty)), env'
+  )
+  | _ -> None, env
+
+let typeof term = 
+  fst (infer(TypeSubstitution.empty) term)
