@@ -61,5 +61,37 @@ and infer_fun env id body =
   )
   | _ -> None, env
 
+
+and infer_app env t1 t2 = 
+  match infer env t1, infer env t2 with
+  | (Some (Type.Arrow (dom, codom)), t1_env), (Some ty, t2_env) -> (
+    let env, dom, ty = comp_apply t1_env t2_env dom ty in
+    match ty with
+    |Type.Var _ -> None, env
+    | _ -> (
+      match Unification.unify dom ty with
+      |Some env' ->
+        let app_env = TypeSubstitution.compose env env' in
+        let res_ty = TypeSubstitution.apply app_env codom
+      in Some res_ty, app_env
+    | None -> None, env
+    )
+  )
+  | (Some (Type.Var id as f), t1_env), (Some ty, t2_env) -> (
+    let env, dom, ty = comp_apply t1_env t2_env f ty in
+    match Unification.unify dom ty with
+    |Some env' ->
+      let new_id = Identifier.fresh () in
+      let var_fun = Type.Arrow (ty, Type.Var new_id) in
+      let app_env = TypeSubstitution.compose env env' in
+      let var_fun_env = 
+        TypeSubstitution.singleton id var_fun
+        |> TypeSubstitution.compose app_env
+      in 
+      Some (Type.Var new_id), var_fun_env
+    | None -> None, env
+  )
+  | _ -> None, env
+
 let typeof term = 
   fst (infer(TypeSubstitution.empty) term)

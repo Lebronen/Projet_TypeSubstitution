@@ -1,2 +1,5 @@
 typeInference__Identifier
+typeInference__Term
 typeInference__Type
+typeInference__TypeSubstitution
+typeInference__Unification
